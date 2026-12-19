@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIGFORGE INDIA | Custom PC Parts & Quote Builder</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for bright theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+        /* Hide scrollbar for horizontal category pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Clean Print Styling for Quote PDF */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableQuoteArea, #printableQuoteArea * {
+                visibility: visible;
+            }
+            #printableQuoteArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 24px !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-[#0F172A] text-white text-xs py-2 px-4 text-center">
+        <span class="inline-flex items-center gap-2 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Free Express Insured Shipping across India above ₹15,000 | 100% Genuine GST Billed Parts | Custom PC Stress Tested
+        </span>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-3 md:gap-5">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="switchView('store'); resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="cpu" class="w-6 h-6 text-white stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-lg md:text-xl tracking-tight text-slate-900 flex items-center gap-1 leading-none">
+                            RIGFORGE <span class="text-blue-600">INDIA</span>
+                        </div>
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500 mt-1 hidden sm:block">Custom PCs & Hardware</p>
+                    </div>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-xl relative hidden sm:block">
+                    <div class="relative flex items-center">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search RTX 5080, Ryzen 9800X3D, Z890, DDR5, 360mm AIO..." 
+                            class="w-full bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Actions: Custom Builder Shortcut & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <button onclick="switchView('builder')" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/20 transition-all">
+                        <i data-lucide="wrench" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Custom PC Builder</span>
+                        <span class="md:hidden">PC Quote</span>
+                    </button>
+
+                    <button onclick="openCart()" class="relative flex items-center gap-2.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-400 px-3 py-2.5 rounded-xl transition-all group shadow-sm">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-blue-600 group-hover:scale-105 transition-transform"></i>
+                        <div class="hidden lg:block text-left">
+                            <div class="text-[10px] text-slate-500 leading-none font-medium">Your Cart</div>
+                            <div id="headerCartTotal" class="text-xs font-bold font-mono text-slate-900 mt-0.5">₹0</div>
+                        </div>
+                        <span id="cartBadge" class="bg-blue-600 text-white font-extrabold text-xs px-2 py-0.5 rounded-full font-mono">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Navigation Tabs -->
+        <div class="border-t border-slate-200 bg-slate-50/90">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2.5">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: STOREFRONT CATALOG                                -->
+    <!-- ========================================================= -->
+    <div id="storeView">
+        <!-- Hero Banner (Bright & Crisp) -->
+        <section class="relative overflow-hidden border-b border-slate-200 bg-white">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-50 via-white to-slate-50 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-9 relative">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2.5 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            RTX 50-Series, Radeon RX 9000, Intel Core Ultra & Ryzen 9000X3D In Stock
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
+                            Build Your Dream <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Custom Gaming PC</span>
+                        </h1>
+                        <p class="text-sm text-slate-600">
+                            Genuine NVIDIA, AMD & Intel GPUs, CPUs, Intel LGA1851/LGA1700 Motherboards, DDR5 RAM, Gen5 NVMe SSDs, Modular PSUs, Coolers & Cabinets with instant custom quote generation.
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-3">
+                            <button onclick="switchView('builder')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 flex items-center gap-2 transition-all">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                Build Custom PC & Get Quote
+                            </button>
+                            <button onclick="quickFilter('Graphics Cards', 'All')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-sm transition-all">
+                                Browse All GPUs
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Jump Brand Pills -->
+                    <div class="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
+                        <button onclick="quickFilter('Graphics Cards', 'NVIDIA')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> NVIDIA RTX
+                        </button>
+                        <button onclick="quickFilter('Graphics Cards', 'AMD')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span> AMD Radeon
+                        </button>
+                        <button onclick="quickFilter('Graphics Cards', 'Intel')" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-sky-500"></span> Intel Arc GPUs
+                        </button>
+                        <button onclick="quickFilter('Motherboards', 'All')" class="px-3.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="circuit-board" class="w-3.5 h-3.5"></i> Intel Motherboards
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Catalog Area -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+            
+            <!-- Filter & Sort Toolbar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h2 id="activeCategoryTitle" class="text-xl font-bold text-slate-900">All PC Components</h2>
+                        <span id="productCountBadge" class="text-xs font-mono bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full border border-blue-200 font-semibold">0 items</span>
+                    </div>
+                    <!-- Sub-filters (Brand / Socket / Type) -->
+                    <div id="subFilterContainer" class="flex flex-wrap items-center gap-2 mt-3">
+                        <!-- Dynamic Sub-filters injected here -->
+                    </div>
+                </div>
+
+                <!-- Sort Select -->
+                <div class="flex items-center gap-2.5 self-start sm:self-center">
+                    <label class="text-xs text-slate-500 font-medium hidden md:inline">Sort by:</label>
+                    <select id="sortSelect" onchange="handleSortChange(this.value)" class="bg-white border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-blue-500 cursor-pointer shadow-sm">
+                        <option value="featured">Featured Hardware</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Product cards injected via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-400">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">No matching PC parts found</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">Try clearing your search term or switching back to all categories to explore our full catalog.</p>
+                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors">
+                    Reset All Filters
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: CUSTOM PC BUILDER & QUOTE GENERATOR               -->
+    <!-- ========================================================= -->
+    <div id="builderView" class="hidden">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+            <!-- Header Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">
+                        <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Inspired by Modx & Kryptronix Configurator
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Custom PC Builder & Instant Quote</h1>
+                    <p class="text-sm text-slate-600 mt-0.5">Select your parts below to check compatibility, estimated wattage, and generate a GST-ready quote or WhatsApp estimate.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="loadSampleBuild('gaming')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold transition-all">
+                        + Auto-Fill ₹1.5L Gaming PC
+                    </button>
+                    <button onclick="clearBuilder()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-700 hover:text-rose-600 text-xs font-semibold transition-all">
+                        Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Compatibility & Wattage Alert Banner -->
+            <div id="builderAlertsContainer" class="mb-6 space-y-2 hidden"></div>
+
+            <!-- Main Two-Column Configurator Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- LEFT: Slot-Based Component Configurator Table (8 cols) -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+                            Step-by-Step PC Components Selection
+                        </h2>
+                        <span class="text-xs text-slate-500 font-mono" id="builderSelectedCount">0 / 8 slots selected</span>
+                    </div>
+
+                    <div id="builderSlotsList" class="divide-y divide-slate-200">
+                        <!-- Dynamically rendered slots: CPU, Motherboard, GPU, RAM, SSD, PSU, Cooler, Cabinet -->
+                    </div>
+                </div>
+
+                <!-- RIGHT: Sticky Live Quote Summary Panel (4 cols) -->
+                <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+                        <div class="px-5 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    <i data-lucide="receipt" class="w-4 h-4"></i> Live Quote Summary
+                                </h3>
+                                <span id="quoteDateBadge" class="text-[11px] font-mono bg-white/20 px-2 py-0.5 rounded-md"></span>
+                            </div>
+                            <p class="text-[11px] text-blue-100 mt-1">All prices inclusive of 18% GST</p>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <!-- Power Draw & PSU Check -->
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                                    <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+                                    Est. Power Draw
+                                </div>
+                                <div class="text-right">
+                                    <div id="builderWattage" class="font-mono font-extrabold text-sm text-slate-900">0W</div>
+                                    <div id="builderRecPsu" class="text-[10px] font-mono text-slate-500">Rec. PSU: —</div>
+                                </div>
+                            </div>
+
+                            <!-- Optional Assembly & Stress Testing Toggle -->
+                            <label class="flex items-start gap-3 p-3 rounded-xl border border-blue-200 bg-blue-50/50 cursor-pointer hover:bg-blue-50 transition-colors">
+                                <input type="checkbox" id="assemblyToggle" onchange="renderBuilderSummary()" checked class="mt-0.5 w-4 h-4 rounded accent-blue-600">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                                        <span>Pro Assembly & Stress Test</span>
+                                        <span class="font-mono text-blue-700">+₹1,999</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Clean cable management, BIOS/XMP tuning & 24h benchmark test.</p>
+                                </div>
+                            </label>
+
+                            <!-- Selected Parts Mini Price Breakdown -->
+                            <div id="builderSummaryList" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs">
+                                <!-- Populated via JS -->
+                            </div>
+
+                            <!-- Totals Breakdown -->
+                            <div class="border-t border-slate-200 pt-3 space-y-1.5 text-xs">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Base Subtotal (Excl. GST)</span>
+                                    <span id="quoteBaseSubtotal" class="font-mono font-medium">₹0</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Included GST (18%)</span>
+                                    <span id="quoteGstAmount" class="font-mono font-medium">₹0</span>
+                                </div>
+                                <div class="flex justify-between text-emerald-600 font-semibold">
+                                    <span>Insured Shipping</span>
+                                    <span class="font-mono">FREE</span>
+                                </div>
+                                <div class="flex justify-between items-baseline text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                                    <span>Final Payable Total</span>
+                                    <span id="quoteGrandTotal" class="font-mono text-xl text-blue-600">₹0</span>
+                                </div>
+                            </div>
+
+                            <!-- Customer Details Form -->
+                            <div class="border-t border-slate-200 pt-4 space-y-2.5">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Customer Details for Quote</h4>
+                                <input type="text" id="custName" placeholder="Full Name (e.g., Rohit Verma)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="tel" id="custPhone" placeholder="WhatsApp / Phone" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                                    <input type="text" id="custCity" placeholder="City (e.g., Delhi)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                                </div>
+                                <input type="email" id="custEmail" placeholder="Email Address (optional)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                            </div>
+
+                            <!-- Quote Action Buttons -->
+                            <div class="space-y-2 pt-2">
+                                <button onclick="openPrintableQuoteModal()" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="printer" class="w-4 h-4"></i>
+                                    Generate Printable Quote / PDF
+                                </button>
+                                <button onclick="copyQuoteForWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    Copy Quote for WhatsApp
+                                </button>
+                                <button onclick="addEntireBuildToCart()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    Add Entire Build to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="font-extrabold text-lg text-slate-900">RIGFORGE <span class="text-blue-600">INDIA</span></span>
+                    </div>
+                    <p class="text-xs text-slate-600 max-w-md leading-relaxed">
+                        India's trusted destination for enthusiast PC components and custom gaming rigs. Authorized reseller for NVIDIA, AMD, Intel, ASUS ROG, MSI, Gigabyte, Corsair, Samsung, Noctua, Arctic, and Lian Li.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-mono text-slate-600">
+                        <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">GST Invoice Available</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">Official Brand Warranty</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">Pan-India Delivery</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Core Components</h4>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li><button onclick="switchView('store'); selectCategory('Graphics Cards')" class="hover:text-blue-600 transition-colors">Graphics Cards (NVIDIA / AMD / Intel)</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('Processors')" class="hover:text-blue-600 transition-colors">Intel & AMD Processors</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('Motherboards')" class="hover:text-blue-600 transition-colors">Intel LGA1851 / LGA1700 Motherboards</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('RAM')" class="hover:text-blue-600 transition-colors">DDR5 & DDR4 Memory Kits</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('SSDs')" class="hover:text-blue-600 transition-colors">NVMe Gen5 & Gen4 SSDs</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Builder & Cooling</h4>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li><button onclick="switchView('builder')" class="text-blue-600 font-bold hover:underline">Custom PC Builder & Quote</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('Power Supplies')" class="hover:text-blue-600 transition-colors">ATX 3.1 Modular Power Supplies</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('Air Coolers')" class="hover:text-blue-600 transition-colors">Dual-Tower Air Coolers</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('Liquid Coolers')" class="hover:text-blue-600 transition-colors">240mm / 360mm AIO Liquid Coolers</button></li>
+                        <li><button onclick="switchView('store'); selectCategory('Cabinets')" class="hover:text-blue-600 transition-colors">High-Airflow Gaming Cabinets</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 RIGFORGE INDIA Hardware Pvt. Ltd. All prices inclusive of 18% GST.</p>
+                <p class="font-mono">New Delhi • Mumbai • Bengaluru • Hyderabad</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick-View Product Details Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
+                <span id="modalCategoryBadge" class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-100 text-blue-700 font-semibold">Category</span>
+                <button onclick="closeProductModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6 overflow-y-auto space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- Printable Quote / PDF Modal -->
+    <div id="printableQuoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 flex flex-col">
+            <!-- Modal Top Controls (hidden when printing) -->
+            <div class="no-print px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+                    <i data-lucide="file-text" class="w-4 h-4 text-blue-600"></i>
+                    Official Custom PC Quotation Preview
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+                    </button>
+                    <button onclick="closePrintableQuoteModal()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Actual Printable Quote Document -->
+            <div id="printableQuoteArea" class="p-6 sm:p-8 space-y-6 text-slate-900 bg-white">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Out Shopping Cart Drawer -->
+    <div id="cartDrawerOverlay" onclick="closeCart()" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-600"></i>
+                <h3 class="font-bold text-lg text-slate-900">Your PC Build Cart</h3>
+                <span id="drawerCartCount" class="text-xs font-mono bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="closeCart()" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="wattageTracker" class="px-5 py-2.5 bg-amber-50 border-b border-amber-200/80 flex items-center justify-between text-xs">
+            <span class="text-amber-800 font-medium flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600"></i> Est. Build Power Draw:
+            </span>
+            <span id="estimatedWattage" class="font-mono font-bold text-amber-900">0W</span>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#F8FAFC]"></div>
+
+        <div id="cartFooter" class="p-5 border-t border-slate-200 bg-white space-y-3">
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between text-slate-600">
+                    <span>Base Subtotal (Excl. GST)</span>
+                    <span id="cartBasePrice" class="font-mono">₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Included GST (18%)</span>
+                    <span id="cartGstAmount" class="font-mono">₹0</span>
+                </div>
+                <div class="flex justify-between text-emerald-600 font-semibold">
+                    <span>Insured Express Shipping</span>
+                    <span id="cartShipping" class="font-mono">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Grand Total</span>
+                    <span id="cartGrandTotal" class="font-mono text-blue-600">₹0</span>
+                </div>
+            </div>
+            <button id="checkoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                <span>Proceed to Checkout</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+            <div id="checkoutFormState">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i> Express Order Checkout
+                    </h3>
+                    <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-800 p-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4 mt-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                        <input type="text" required placeholder="e.g., Aarav Sharma" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (+91)</label>
+                            <input type="tel" required placeholder="98765 43210" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">PIN Code</label>
+                            <input type="text" required placeholder="110001" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address & City</label>
+                        <input type="text" required placeholder="House/Flat No, Sector/Area, City, State" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Method</label>
+                        <select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white outline-none">
+                            <option>UPI (GPay / PhonePe / Paytm) - Instant 0% Fee</option>
+                            <option>Credit / Debit Card (No-Cost EMI Available)</option>
+                            <option>Net Banking</option>
+                            <option>Cash / UPI on Delivery</option>
+                        </select>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-600">Payable Amount (Incl. GST)</span>
+                        <span id="checkoutModalTotal" class="font-mono font-extrabold text-lg text-blue-600">₹0</span>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition-colors">
+                        Confirm & Place Order
+                    </button>
+                </form>
+            </div>
+
+            <div id="checkoutSuccessState" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900">Order Confirmed!</h3>
+                    <p class="text-xs font-mono text-blue-600 font-bold mt-1" id="orderIdDisplay">Order ID: #RF-98421</p>
+                </div>
+                <p class="text-sm text-slate-600 max-w-sm mx-auto">
+                    Thank you for building with <span class="font-bold text-slate-900">RIGFORGE INDIA</span>! Your genuine PC components are being packed with anti-static protection.
+                </p>
+                <button onclick="finishOrderAndReset()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toastMessage">Added to cart</span>
+        </div>
+    </div>
+
+    <!-- Application Logic & Product Catalog -->
+    <script>
+        // Categories Configuration (Includes new Custom PC Builder Tab)
+        const CATEGORIES = [
+            { id: 'All', label: 'All Parts', icon: 'layout-grid', type: 'store' },
+            { id: 'Builder', label: 'Custom PC Builder & Quote', icon: 'wrench', type: 'builder' },
+            { id: 'Graphics Cards', label: 'Graphics Cards', icon: 'monitor-play', type: 'store' },
+            { id: 'Processors', label: 'Processors (CPU)', icon: 'cpu', type: 'store' },
+            { id: 'Motherboards', label: 'Intel Motherboards', icon: 'circuit-board', type: 'store' },
+            { id: 'RAM', label: 'RAM Memory', icon: 'memory-stick', type: 'store' },
+            { id: 'SSDs', label: 'NVMe SSDs', icon: 'hard-drive', type: 'store' },
+            { id: 'Power Supplies', label: 'Power Supplies', icon: 'plug-zap', type: 'store' },
+            { id: 'Air Coolers', label: 'Air Coolers', icon: 'fan', type: 'store' },
+            { id: 'Liquid Coolers', label: 'Liquid Coolers', icon: 'droplets', type: 'store' },
+            { id: 'Cabinets', label: 'Cabinets', icon: 'pc-case', type: 'store' }
+        ];
+
+        // Sub-filter definitions per category
+        const SUB_FILTERS = {
+            'Graphics Cards': ['All', 'NVIDIA', 'AMD', 'Intel'],
+            'Processors': ['All', 'Intel', 'AMD'],
+            'Motherboards': ['All', 'LGA1851 (Core Ultra)', 'LGA1700 (14th/13th Gen)'],
+            'RAM': ['All', 'DDR5', 'DDR4'],
+            'SSDs': ['All', 'Gen5 NVMe', 'Gen4 NVMe'],
+            'Power Supplies': ['All', '1000W+', '850W', '750W'],
+            'Air Coolers': ['All', 'Dual-Tower', 'Single-Tower'],
+            'Liquid Coolers': ['All', '360mm AIO', '240mm AIO'],
+            'Cabinets': ['All', 'Dual-Chamber', 'High-Airflow']
+        };
+
+        // Builder Slot Definitions
+        const BUILDER_SLOTS = [
+            { key: 'cpu', label: 'Processor (CPU)', icon: 'cpu', categories: ['Processors'] },
+            { key: 'motherboard', label: 'Motherboard', icon: 'circuit-board', categories: ['Motherboards'] },
+            { key: 'gpu', label: 'Graphics Card (GPU)', icon: 'monitor-play', categories: ['Graphics Cards'] },
+            { key: 'ram', label: 'RAM Memory', icon: 'memory-stick', categories: ['RAM'] },
+            { key: 'ssd', label: 'NVMe SSD Storage', icon: 'hard-drive', categories: ['SSDs'] },
+            { key: 'psu', label: 'Power Supply (PSU)', icon: 'plug-zap', categories: ['Power Supplies'] },
+            { key: 'cooler', label: 'CPU Cooler (Air / Liquid)', icon: 'fan', categories: ['Air Coolers', 'Liquid Coolers'] },
+            { key: 'cabinet', label: 'PC Cabinet / Case', icon: 'pc-case', categories: ['Cabinets'] }
+        ];
+
+        // Comprehensive PC Hardware Product Catalog (Realistic INR Pricing)
+        const PRODUCTS = [
+            // --- GRAPHICS CARDS ---
+            {
+                id: 'gpu-rtx-5090',
+                name: 'ASUS ROG Astral GeForce RTX 5090 32GB GDDR7',
+                category: 'Graphics Cards', brand: 'NVIDIA', subTag: 'NVIDIA',
+                price: 249999, mrp: 275000, wattage: 575, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['32GB GDDR7', '512-bit Bus', 'DLSS 4 Frame Gen', 'PCIe 5.0'],
+                compatibility: 'Requires 1000W+ ATX 3.1 PSU with native 12V-2x6 cable.',
+                description: 'Flagship Blackwell architecture GPU built for 4K 240Hz ultra gaming, path tracing, and heavy local AI workloads.'
+            },
+            {
+                id: 'gpu-rtx-5080',
+                name: 'MSI Gaming Trio OC GeForce RTX 5080 16GB GDDR7',
+                category: 'Graphics Cards', brand: 'NVIDIA', subTag: 'NVIDIA',
+                price: 118500, mrp: 132000, wattage: 360, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['16GB GDDR7', '256-bit Bus', 'DLSS 4 Multi-Frame', 'Tri Frozr 4'],
+                compatibility: 'Recommended 850W Gold PSU; 3.2-slot triple-fan cooler.',
+                description: 'High-refresh 4K powerhouse featuring MSI Tri Frozr 4 thermal design and ultra-fast GDDR7 memory.'
+            },
+            {
+                id: 'gpu-rtx-5070ti',
+                name: 'Gigabyte Windforce OC GeForce RTX 5070 Ti 16GB',
+                category: 'Graphics Cards', brand: 'NVIDIA', subTag: 'NVIDIA',
+                price: 84999, mrp: 94000, wattage: 300, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['16GB GDDR7', 'DLSS 4 + Reflex 2', 'Triple Fan', 'PCIe 5.0'],
+                compatibility: 'Recommended 750W+ PSU with 16-pin adapter or native cable.',
+                description: 'Sweet-spot 1440p & 4K graphics card with 16GB VRAM buffer for next-gen AAA titles.'
+            },
+            {
+                id: 'gpu-rtx-4070s',
+                name: 'Zotac Gaming GeForce RTX 4070 Super Twin Edge 12GB',
+                category: 'Graphics Cards', brand: 'NVIDIA', subTag: 'NVIDIA',
+                price: 58999, mrp: 66500, wattage: 220, warranty: '3+2 Years Extended Warranty', stock: 'In Stock',
+                specs: ['12GB GDDR6X', 'Dual Fan Compact', 'DLSS 3.5', '192-bit'],
+                compatibility: 'Fits compact mATX/ITX cases; 650W+ PSU recommended.',
+                description: 'Power-efficient 1440p high-FPS champion in a dual-slot, dual-fan compact form factor.'
+            },
+            {
+                id: 'gpu-rx-9070xt',
+                name: 'Sapphire Nitro+ AMD Radeon RX 9070 XT 16GB GDDR6',
+                category: 'Graphics Cards', brand: 'AMD', subTag: 'AMD',
+                price: 68999, mrp: 76000, wattage: 304, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['16GB GDDR6', 'RDNA 4 Arch', 'FSR 4 Upscaling', 'Vapor-X Cooling'],
+                compatibility: 'Recommended 750W+ PSU; Triple 8-pin / 12V-2x6 support.',
+                description: 'RDNA 4 flagship offering phenomenal 1440p/4K rasterization and vastly improved ray-tracing performance.'
+            },
+            {
+                id: 'gpu-rx-7800xt',
+                name: 'ASUS Dual AMD Radeon RX 7800 XT OC 16GB GDDR6',
+                category: 'Graphics Cards', brand: 'AMD', subTag: 'AMD',
+                price: 47999, mrp: 54500, wattage: 263, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['16GB GDDR6', '256-bit Bus', 'FSR 3 Frame Gen', 'Axial-tech Fans'],
+                compatibility: 'Dual 8-pin PCIe power connectors; 700W+ PSU recommended.',
+                description: 'Unbeatable price-to-performance 1440p GPU with generous 16GB VRAM for longevity.'
+            },
+            {
+                id: 'gpu-arc-b580',
+                name: 'ASRock Challenger Intel Arc B580 12GB GDDR6 OC',
+                category: 'Graphics Cards', brand: 'Intel', subTag: 'Intel',
+                price: 27499, mrp: 31500, wattage: 190, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['12GB GDDR6', 'Xe2 Battlemage', 'XeSS 2 Frame Gen', 'AV1 Encode'],
+                compatibility: 'Requires Resizable BAR enabled in BIOS; 600W+ PSU.',
+                description: 'Intel Battlemage value king beating budget competitors with 12GB VRAM and dual AV1 media engines.'
+            },
+            {
+                id: 'gpu-arc-a770',
+                name: 'Sparkle Titan OC Intel Arc A770 16GB GDDR6',
+                category: 'Graphics Cards', brand: 'Intel', subTag: 'Intel',
+                price: 29999, mrp: 35000, wattage: 225, warranty: '3 Years Official Warranty', stock: 'Limited Stock',
+                specs: ['16GB GDDR6', '256-bit Bus', 'XeSS AI Upscaling', 'Triple Fan'],
+                compatibility: 'Requires Resizable BAR enabled in BIOS; 650W+ PSU.',
+                description: '16GB VRAM creator and 1440p gaming card with hardware-accelerated AV1 video encoding.'
+            },
+
+            // --- PROCESSORS / CPUs ---
+            {
+                id: 'cpu-ultra-9-285k',
+                name: 'Intel Core Ultra 9 285K (24 Cores, up to 5.7GHz)',
+                category: 'Processors', brand: 'Intel', subTag: 'Intel', socket: 'LGA1851',
+                price: 56499, mrp: 62000, wattage: 125, warranty: '3 Years Intel India Warranty', stock: 'In Stock',
+                specs: ['24 Cores (8P+16E)', 'LGA1851 Socket', 'Built-in AI NPU', 'Unlocked'],
+                compatibility: 'Compatible ONLY with Intel Z890 / B860 (LGA1851) DDR5 motherboards.',
+                description: 'Arrow Lake flagship processor delivering top-tier multi-threaded productivity and cool, efficient operation.'
+            },
+            {
+                id: 'cpu-ultra-7-265k',
+                name: 'Intel Core Ultra 7 265K (20 Cores, up to 5.5GHz)',
+                category: 'Processors', brand: 'Intel', subTag: 'Intel', socket: 'LGA1851',
+                price: 37999, mrp: 42500, wattage: 125, warranty: '3 Years Intel India Warranty', stock: 'In Stock',
+                specs: ['20 Cores (8P+12E)', 'LGA1851 Socket', '30MB Smart Cache', 'PCIe 5.0'],
+                compatibility: 'Compatible ONLY with Intel LGA1851 motherboards (Z890 / B860).',
+                description: 'High-efficiency enthusiast CPU ideal for hybrid gaming, 3D rendering, and streaming setups.'
+            },
+            {
+                id: 'cpu-i5-14600k',
+                name: 'Intel Core i5-14600K (14 Cores / 20 Threads, 5.3GHz)',
+                category: 'Processors', brand: 'Intel', subTag: 'Intel', socket: 'LGA1700',
+                price: 24499, mrp: 29000, wattage: 125, warranty: '3 Years Intel India Warranty', stock: 'In Stock',
+                specs: ['14 Cores (6P+8E)', 'LGA1700 Socket', 'DDR5 & DDR4 Support', 'Unlocked'],
+                compatibility: 'Compatible with Intel Z790 / B760 (LGA1700) motherboards.',
+                description: 'Proven gaming and multitasking champion offering tremendous value on the mature LGA1700 platform.'
+            },
+            {
+                id: 'cpu-ryzen-9-9950x3d',
+                name: 'AMD Ryzen 9 9950X3D (16 Cores / 32 Threads, 3D V-Cache)',
+                category: 'Processors', brand: 'AMD', subTag: 'AMD', socket: 'AM5',
+                price: 67999, mrp: 74500, wattage: 170, warranty: '3 Years AMD India Warranty', stock: 'In Stock',
+                specs: ['16 Cores / 32 Threads', '144MB Total Cache', 'AM5 Socket', '5.7GHz Boost'],
+                compatibility: 'Compatible with AMD X870 / B850 / X670 / B650 (AM5) DDR5 motherboards.',
+                description: 'No-compromise flagship combining 16 Zen 5 workstation cores with 2nd-Gen 3D V-Cache for peak gaming FPS.'
+            },
+            {
+                id: 'cpu-ryzen-7-9800x3d',
+                name: 'AMD Ryzen 7 9800X3D (8 Cores / 16 Threads, 3D V-Cache)',
+                category: 'Processors', brand: 'AMD', subTag: 'AMD', socket: 'AM5',
+                price: 46999, mrp: 52000, wattage: 120, warranty: '3 Years AMD India Warranty', stock: 'In Stock',
+                specs: ['8 Cores / 16 Threads', '104MB Total Cache', 'AM5 Socket', 'Unlocked OC'],
+                compatibility: 'Compatible with AMD AM5 DDR5 motherboards. 240mm+ AIO recommended.',
+                description: 'The undisputed #1 gaming processor in the world with 2nd-Gen 3D V-Cache and unlocked overclocking.'
+            },
+            {
+                id: 'cpu-ryzen-5-9600x',
+                name: 'AMD Ryzen 5 9600X (6 Cores / 12 Threads, 5.4GHz)',
+                category: 'Processors', brand: 'AMD', subTag: 'AMD', socket: 'AM5',
+                price: 22499, mrp: 26000, wattage: 65, warranty: '3 Years AMD India Warranty', stock: 'In Stock',
+                specs: ['6 Cores / 12 Threads', 'Zen 5 Arch', '65W TDP', 'AM5 Socket'],
+                compatibility: 'Compatible with AMD AM5 DDR5 motherboards. Runs cool even on single-tower air coolers.',
+                description: 'Ultra-efficient 65W Zen 5 gaming processor that stays whisper-quiet while pushing high frame rates.'
+            },
+
+            // --- INTEL COMPATIBLE MOTHERBOARDS ---
+            {
+                id: 'mb-z890-tomahawk',
+                name: 'MSI MAG Z890 Tomahawk WiFi (Intel LGA1851, DDR5)',
+                category: 'Motherboards', brand: 'MSI', subTag: 'LGA1851 (Core Ultra)', socket: 'LGA1851',
+                price: 31499, mrp: 35500, wattage: 45, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['Intel LGA1851 Socket', '4x DDR5 up to 9200+ MT/s', 'Wi-Fi 7 & 5G LAN', 'Thunderbolt 4'],
+                compatibility: 'Supports Intel Core Ultra Series 2 (285K / 265K / 245K) processors.',
+                description: 'Heavy-duty 16+1+1+1 Duet Rail power system built for Intel Core Ultra processors with Killer Wi-Fi 7.'
+            },
+            {
+                id: 'mb-b860-aorus',
+                name: 'Gigabyte B860M AORUS Elite WiFi6E ICE (Intel LGA1851)',
+                category: 'Motherboards', brand: 'Gigabyte', subTag: 'LGA1851 (Core Ultra)', socket: 'LGA1851',
+                price: 19999, mrp: 23000, wattage: 35, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['Intel LGA1851 Socket', 'DDR5 Dual Channel', 'PCIe 5.0 x16', '3x M.2 Slots'],
+                compatibility: 'Supports Intel Core Ultra Series 2 CPUs. Micro-ATX form factor.',
+                description: 'Sleek white-silver mATX Intel motherboard with EZ-Latch PCIe/M.2 and robust VRM heatsinks.'
+            },
+            {
+                id: 'mb-z790-aorus',
+                name: 'Gigabyte Z790 AORUS Elite AX (Intel LGA1700, DDR5)',
+                category: 'Motherboards', brand: 'Gigabyte', subTag: 'LGA1700 (14th/13th Gen)', socket: 'LGA1700',
+                price: 24999, mrp: 28900, wattage: 45, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['Intel LGA1700 Socket', 'DDR5 up to 7600MHz', '4x PCIe 4.0 M.2', 'Wi-Fi 6E & 2.5GbE'],
+                compatibility: 'Supports Intel 14th, 13th & 12th Gen Core processors (i9/i7/i5).',
+                description: 'Enthusiast-grade Z790 ATX motherboard with 16+1+2 twin hybrid digital VRM for unlocked K-series CPUs.'
+            },
+            {
+                id: 'mb-b760-strix',
+                name: 'ASUS ROG Strix B760-F Gaming WiFi (Intel LGA1700, DDR5)',
+                category: 'Motherboards', brand: 'ASUS ROG', subTag: 'LGA1700 (14th/13th Gen)', socket: 'LGA1700',
+                price: 21499, mrp: 24500, wattage: 40, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['Intel LGA1700 Socket', 'DDR5 Boost', 'PCIe 5.0 SafeSlot', 'SupremeFX Audio'],
+                compatibility: 'Supports Intel 14th/13th/12th Gen CPUs (e.g., i5-14600K, i7-14700K).',
+                description: 'Premium ROG Strix styling with Aura Sync RGB, thick VRM heatsinks, and PCIe 5.0 graphics support.'
+            },
+            {
+                id: 'mb-b760m-msi',
+                name: 'MSI PRO B760M-A WiFi DDR5 (Intel LGA1700)',
+                category: 'Motherboards', brand: 'MSI', subTag: 'LGA1700 (14th/13th Gen)', socket: 'LGA1700',
+                price: 13899, mrp: 16200, wattage: 35, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['Intel LGA1700 Socket', 'DDR5 up to 6800MHz', '2x M.2 Shield Frozr', 'Wi-Fi 6E'],
+                compatibility: 'Supports Intel 14th/13th/12th Gen CPUs. Micro-ATX Form Factor.',
+                description: 'Best-selling value Intel DDR5 motherboard with dual M.2 heatsinks and solid 12+1+1 power delivery.'
+            },
+
+            // --- RAM ---
+            {
+                id: 'ram-corsair-dom-32',
+                name: 'Corsair Dominator Titanium RGB 32GB (2x16GB) DDR5 7200MHz',
+                category: 'RAM', brand: 'Corsair', subTag: 'DDR5',
+                price: 16499, mrp: 19000, wattage: 10, warranty: 'Limited Lifetime Warranty', stock: 'In Stock',
+                specs: ['32GB (2x16GB) DDR5', '7200MHz CL34', 'Intel XMP 3.0', 'DHX Cooling'],
+                compatibility: 'Ideal for high-speed Intel Z890 / Z790 DDR5 motherboards.',
+                description: 'Forged aluminum heatspreaders with swappable top bars and ultra-bright Capellix RGB LEDs.'
+            },
+            {
+                id: 'ram-gskill-64',
+                name: 'G.Skill Trident Z5 Neo RGB 64GB (2x32GB) DDR5 6000MHz CL30',
+                category: 'RAM', brand: 'G.Skill', subTag: 'DDR5',
+                price: 21999, mrp: 25500, wattage: 12, warranty: 'Limited Lifetime Warranty', stock: 'In Stock',
+                specs: ['64GB (2x32GB) DDR5', '6000MHz CL30-40-40', 'AMD EXPO & XMP', 'Low Latency'],
+                compatibility: 'Sweet-spot CL30 low-latency timing for Ryzen 9000/7000 and Intel DDR5 builds.',
+                description: 'Massive 64GB high-speed kit engineered for heavy gaming, 4K video editing, and multitasking.'
+            },
+            {
+                id: 'ram-viper-32',
+                name: 'Patriot Viper Venom 32GB (2x16GB) DDR5 6000MHz CL30',
+                category: 'RAM', brand: 'Patriot', subTag: 'DDR5',
+                price: 9499, mrp: 11500, wattage: 10, warranty: 'Limited Lifetime Warranty', stock: 'In Stock',
+                specs: ['32GB (2x16GB) DDR5', '6000MHz CL30', 'XMP 3.0 + EXPO', 'Low Profile'],
+                compatibility: 'Fits under large dual-tower air coolers without clearance issues.',
+                description: 'Unbeatable value 32GB CL30 DDR5 kit offering flagship gaming latency at a budget price.'
+            },
+            {
+                id: 'ram-corsair-ddr4-16',
+                name: 'Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz CL16',
+                category: 'RAM', brand: 'Corsair', subTag: 'DDR4',
+                price: 3699, mrp: 4500, wattage: 6, warranty: 'Limited Lifetime Warranty', stock: 'In Stock',
+                specs: ['16GB (2x8GB) DDR4', '3200MHz CL16', '34mm Low Profile', 'XMP 2.0'],
+                compatibility: 'Compatible ONLY with DDR4 motherboards (not compatible with DDR5 boards).',
+                description: 'Reliable, low-profile aluminum heatspreader DDR4 memory kit for budget gaming builds.'
+            },
+
+            // --- SSDs ---
+            {
+                id: 'ssd-crucial-t700-2tb',
+                name: 'Crucial T700 2TB PCIe Gen5 NVMe M.2 SSD (12,400 MB/s)',
+                category: 'SSDs', brand: 'Crucial', subTag: 'Gen5 NVMe',
+                price: 23499, mrp: 27999, wattage: 11, warranty: '5 Years Official Warranty', stock: 'In Stock',
+                specs: ['2TB Capacity', 'PCIe 5.0 x4', '12,400 MB/s Read', 'DirectStorage Ready'],
+                compatibility: 'Requires M.2 PCIe 5.0 slot and motherboard M.2 heatsink.',
+                description: 'Blazing-fast Gen5 NVMe SSD nearly twice as fast as Gen4 drives for instant game & asset loading.'
+            },
+            {
+                id: 'ssd-samsung-990pro-2tb',
+                name: 'Samsung 990 PRO 2TB PCIe Gen4 NVMe M.2 SSD (7,450 MB/s)',
+                category: 'SSDs', brand: 'Samsung', subTag: 'Gen4 NVMe',
+                price: 15799, mrp: 18500, wattage: 8, warranty: '5 Years Samsung India Warranty', stock: 'In Stock',
+                specs: ['2TB Capacity', 'PCIe 4.0 x4', '7,450 MB/s Read', 'Nickel Controller'],
+                compatibility: 'Compatible with all M.2 2280 NVMe slots (PC & PS5).',
+                description: 'Industry gold-standard Gen4 SSD delivering maximum random IOPS and top-tier thermal efficiency.'
+            },
+            {
+                id: 'ssd-wd-sn850x-1tb',
+                name: 'WD Black SN850X 1TB PCIe Gen4 NVMe M.2 SSD (7,300 MB/s)',
+                category: 'SSDs', brand: 'Western Digital', subTag: 'Gen4 NVMe',
+                price: 8299, mrp: 9800, wattage: 7, warranty: '5 Years Official Warranty', stock: 'In Stock',
+                specs: ['1TB Capacity', 'PCIe 4.0 x4', '7,300 MB/s Read', 'Game Mode 2.0'],
+                compatibility: 'Compatible with all M.2 2280 NVMe slots.',
+                description: 'Purpose-built gaming NVMe SSD with predictive loading and ultra-low latency.'
+            },
+
+            // --- POWER SUPPLIES ---
+            {
+                id: 'psu-msi-a1000gl',
+                name: 'MSI MAG A1000GL PCIE5 1000W 80+ Gold Fully Modular',
+                category: 'Power Supplies', brand: 'MSI', subTag: '1000W+', psuCapacity: 1000,
+                price: 14299, mrp: 16800, wattage: 0, warranty: '10 Years Official Warranty', stock: 'In Stock',
+                specs: ['1000W 80+ Gold', 'ATX 3.1 & PCIe 5.1', 'Native 12V-2x6 Cable', 'Fully Modular'],
+                compatibility: 'Ideal for RTX 5090 / RTX 5080 / RX 9070 XT flagship builds.',
+                description: 'Future-proof ATX 3.1 PSU handling 2x total power excursions with dual-color 12V-2x6 connector.'
+            },
+            {
+                id: 'psu-corsair-rm850e',
+                name: 'Corsair RM850e (2025) 850W 80+ Gold Fully Modular ATX 3.1',
+                category: 'Power Supplies', brand: 'Corsair', subTag: '850W', psuCapacity: 850,
+                price: 10499, mrp: 12200, wattage: 0, warranty: '7 Years Corsair India Warranty', stock: 'In Stock',
+                specs: ['850W 80+ Gold', 'ATX 3.1 Compliant', 'Zero RPM Fan Mode', '140mm Compact'],
+                compatibility: 'Fits virtually any ATX/mATX case; supports up to RTX 5080 / 5070 Ti.',
+                description: 'Whisper-quiet 105°C-rated Japanese capacitors with Zero RPM fan operation at low-to-medium loads.'
+            },
+            {
+                id: 'psu-deepcool-pn750d',
+                name: 'DeepCool PN750D 750W 80+ Gold ATX 3.1 Power Supply',
+                category: 'Power Supplies', brand: 'DeepCool', subTag: '750W', psuCapacity: 750,
+                price: 6899, mrp: 8200, wattage: 0, warranty: '5 Years Official Warranty', stock: 'In Stock',
+                specs: ['750W 80+ Gold', 'ATX 3.1 + 12V-2x6', '120mm FDB Fan', 'Embossed Cables'],
+                compatibility: 'Great match for RTX 5070 Ti / RTX 4070 Super / RX 7800 XT builds.',
+                description: 'High-efficiency ATX 3.1 Gold power supply featuring a dedicated 450W 12V-2x6 GPU cable.'
+            },
+
+            // --- AIR COOLERS ---
+            {
+                id: 'cooler-noctua-nhd15',
+                name: 'Noctua NH-D15 chromax.black Dual-Tower CPU Air Cooler',
+                category: 'Air Coolers', brand: 'Noctua', subTag: 'Dual-Tower',
+                price: 10299, mrp: 11800, wattage: 5, warranty: '6 Years Noctua Warranty', stock: 'In Stock',
+                specs: ['Dual-Tower 6 Heatpipes', '2x NF-A15 140mm Fans', '165mm Height', 'LGA1851/1700/AM5'],
+                compatibility: 'Requires PC cabinet with at least 165mm CPU cooler height clearance.',
+                description: 'Legendary stealth-black flagship air cooler rivaling 240mm AIOs with zero pump noise.'
+            },
+            {
+                id: 'cooler-deepcool-ak620',
+                name: 'DeepCool AK620 Zero Dark Dual-Tower CPU Air Cooler',
+                category: 'Air Coolers', brand: 'DeepCool', subTag: 'Dual-Tower',
+                price: 5699, mrp: 6800, wattage: 5, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['260W TDP Rating', 'Dual 120mm FDB Fans', '160mm Height', 'All-Black Finish'],
+                compatibility: 'Supports Intel LGA1851, LGA1700 and AMD AM5/AM4 sockets.',
+                description: 'High-density matrix fin dual-tower cooler delivering exceptional cooling per rupee.'
+            },
+            {
+                id: 'cooler-cm-hyper212',
+                name: 'Cooler Master Hyper 212 Halo Black ARGB Air Cooler',
+                category: 'Air Coolers', brand: 'Cooler Master', subTag: 'Single-Tower',
+                price: 3299, mrp: 3999, wattage: 4, warranty: '2 Years Official Warranty', stock: 'In Stock',
+                specs: ['Single Tower 4 Heatpipes', 'MF120 Halo2 ARGB Fan', '154mm Height', 'Zero RAM Interference'],
+                compatibility: 'Best suited for 65W–125W CPUs like Ryzen 5 9600X or Core i5-14600K.',
+                description: 'Iconic compact tower air cooler upgraded with dual-loop ARGB lighting and black anodized fins.'
+            },
+
+            // --- LIQUID COOLERS ---
+            {
+                id: 'aio-arctic-lf3-360',
+                name: 'Arctic Liquid Freezer III 360 ARGB Black AIO Cooler',
+                category: 'Liquid Coolers', brand: 'Arctic', subTag: '360mm AIO',
+                price: 11499, mrp: 13500, wattage: 12, warranty: '6 Years Official Warranty', stock: 'In Stock',
+                specs: ['360mm Thick Radiator', 'Integrated VRM Fan', '3x P12 PWM ARGB', 'MX-6 Paste Included'],
+                compatibility: '38mm thick radiator—check top/front cabinet radiator clearance.',
+                description: 'Chart-topping thermal champion featuring an integrated motherboard VRM cooling fan on the pump block.'
+            },
+            {
+                id: 'aio-nzxt-kraken-360',
+                name: 'NZXT Kraken Elite 360 RGB with 2.72" IPS LCD Display',
+                category: 'Liquid Coolers', brand: 'NZXT', subTag: '360mm AIO',
+                price: 24999, mrp: 28500, wattage: 14, warranty: '6 Years NZXT Warranty', stock: 'In Stock',
+                specs: ['360mm Radiator', '2.72" 60Hz IPS LCD', 'Custom GIFs & Temps', 'F360 RGB Core'],
+                compatibility: 'Fits standard 360mm radiator mounts (top/front) on ATX mid/full towers.',
+                description: 'Show-stopping AIO liquid cooler with a crisp wide-angle IPS screen for live temps and custom GIFs.'
+            },
+            {
+                id: 'aio-deepcool-ls520',
+                name: 'DeepCool LE520 WH 240mm ARGB Liquid CPU Cooler',
+                category: 'Liquid Coolers', brand: 'DeepCool', subTag: '240mm AIO',
+                price: 5999, mrp: 7200, wattage: 10, warranty: '3 Years Official Warranty', stock: 'In Stock',
+                specs: ['240mm Radiator', 'Anti-Leak Technology', '2x High-Static ARGB Fans', 'LGA1851/1700/AM5'],
+                compatibility: 'Fits almost all Mid-Tower and Micro-ATX cabinets.',
+                description: 'Affordable, high-static-pressure 240mm liquid cooler with patented internal pressure-relief valve.'
+            },
+
+            // --- CABINETS ---
+            {
+                id: 'case-nzxt-h6-flow',
+                name: 'NZXT H6 Flow RGB Dual-Chamber Panoramic ATX Cabinet',
+                category: 'Cabinets', brand: 'NZXT', subTag: 'Dual-Chamber',
+                price: 11299, mrp: 13200, wattage: 8, warranty: '2 Years Official Warranty', stock: 'In Stock',
+                specs: ['Wrap-Around Tempered Glass', '3x 120mm Angled RGB Fans', 'Dual-Chamber Layout', 'Up to 360mm Top AIO'],
+                compatibility: 'Supports ATX, Micro-ATX, Mini-ITX motherboards & GPUs up to 365mm length.',
+                description: 'Compact dual-chamber panoramic glass case with angled front-right intake fans aimed directly at the GPU.'
+            },
+            {
+                id: 'case-lianli-216',
+                name: 'Lian Li Lancool 216 RX ARGB Mid-Tower Airflow Cabinet',
+                category: 'Cabinets', brand: 'Lian Li', subTag: 'High-Airflow',
+                price: 8499, mrp: 9900, wattage: 8, warranty: '2 Years Official Warranty', stock: 'In Stock',
+                specs: ['2x 160mm Front ARGB Fans', '1x 140mm Rear Fan', '360mm Top Radiator Support', 'Modular I/O'],
+                compatibility: 'Fits massive GPUs up to 392mm (including RTX 5090) and 180mm tall air coolers.',
+                description: 'Enthusiast favorite airflow case equipped with dual massive 160mm intake fans for ultra-low GPU temps.'
+            },
+            {
+                id: 'case-corsair-4000d',
+                name: 'Corsair 4000D Airflow Tempered Glass Mid-Tower Case',
+                category: 'Cabinets', brand: 'Corsair', subTag: 'High-Airflow',
+                price: 6599, mrp: 7800, wattage: 4, warranty: '2 Years Official Warranty', stock: 'In Stock',
+                specs: ['High-Airflow Steel Mesh', 'RapidRoute Cable Management', '2x 120mm AirGuide Fans', 'USB 3.2 Type-C'],
+                compatibility: 'Supports ATX/mATX boards, 360mm front or 240mm/280mm top radiators.',
+                description: 'Clean, minimalist, builder-friendly ATX mid-tower with perforated steel front panel for unrestricted intake.'
+            },
+            {
+                id: 'case-antesports-x6',
+                name: 'Ant Esports Crystal X6 ARGB Dual-Chamber Gaming Cabinet',
+                category: 'Cabinets', brand: 'Ant Esports', subTag: 'Dual-Chamber',
+                price: 5499, mrp: 6999, wattage: 10, warranty: '1 Year Official Warranty', stock: 'In Stock',
+                specs: ['6x Pre-Installed ARGB Fans', 'Pillarless Tempered Glass', '360mm Top/Bottom Support', 'PWM ARGB Hub'],
+                compatibility: 'Supports ATX, Micro-ATX, Mini-ITX motherboards & GPUs up to 400mm.',
+                description: 'Budget fish-tank dual-chamber showcase cabinet loaded with 6 ARGB fans and controller hub out of the box.'
+            }
+        ];
+
+        // Global State
+        let state = {
+            currentView: 'store', // 'store' | 'builder'
+            selectedCategory: 'All',
+            selectedSubFilter: 'All',
+            searchQuery: '',
+            sortBy: 'featured',
+            cart: [],
+            builder: {
+                cpu: null,
+                motherboard: null,
+                gpu: null,
+                ram: null,
+                ssd: null,
+                psu: null,
+                cooler: null,
+                cabinet: null
+            }
+        };
+
+        // Load cart from localStorage
+        try {
+            const savedCart = localStorage.getItem('rigforge_cart');
+            if (savedCart) state.cart = JSON.parse(savedCart);
+        } catch (e) {}
+
+        // Format Currency (₹ INR)
+        function formatINR(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        // Clean Bright-Theme Product Artwork SVG
+        function getProductArtwork(product) {
+            const brandColors = {
+                'NVIDIA': { primary: '#059669', secondary: '#d1fae5', accent: '#10b981' },
+                'AMD': { primary: '#e11d48', secondary: '#ffe4e6', accent: '#f43f5e' },
+                'Intel': { primary: '#0284c7', secondary: '#e0f2fe', accent: '#0ea5e9' },
+                'ASUS ROG': { primary: '#dc2626', secondary: '#fee2e2', accent: '#ef4444' },
+                'MSI': { primary: '#d97706', secondary: '#fef3c7', accent: '#f59e0b' },
+                'Gigabyte': { primary: '#ea580c', secondary: '#ffedd5', accent: '#f97316' },
+                'Corsair': { primary: '#ca8a04', secondary: '#fef9c3', accent: '#eab308' },
+                'Samsung': { primary: '#2563eb', secondary: '#dbeafe', accent: '#3b82f6' },
+                'Noctua': { primary: '#57534e', secondary: '#f5f5f4', accent: '#78716c' },
+                'Arctic': { primary: '#0891b2', secondary: '#cffafe', accent: '#06b6d4' },
+                'NZXT': { primary: '#7c3aed', secondary: '#ede9fe', accent: '#8b5cf6' },
+                'Lian Li': { primary: '#0d9488', secondary: '#ccfbf1', accent: '#14b8a6' }
+            };
+            const theme = brandColors[product.brand] || { primary: '#2563eb', secondary: '#dbeafe', accent: '#3b82f6' };
+
+            let iconSvg = '';
+            switch (product.category) {
+                case 'Graphics Cards':
+                    iconSvg = `
+                        <rect x="28" y="42" width="144" height="56" rx="8" fill="#ffffff" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <circle cx="66" cy="70" r="18" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="2"/>
+                        <circle cx="66" cy="70" r="5" fill="${theme.primary}"/>
+                        <circle cx="112" cy="70" r="18" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="2"/>
+                        <circle cx="112" cy="70" r="5" fill="${theme.primary}"/>
+                        <rect x="142" y="52" width="20" height="36" rx="3" fill="${theme.secondary}" stroke="${theme.primary}" stroke-width="1.5"/>
+                        <rect x="40" y="98" width="90" height="6" rx="2" fill="${theme.accent}"/>
+                    `;
+                    break;
+                case 'Processors':
+                    iconSvg = `
+                        <rect x="58" y="28" width="84" height="84" rx="10" fill="#ffffff" stroke="${theme.primary}" stroke-width="3"/>
+                        <rect x="72" y="42" width="56" height="56" rx="6" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="2"/>
+                        <text x="100" y="74" text-anchor="middle" fill="${theme.primary}" font-family="monospace" font-weight="bold" font-size="13">${product.brand.toUpperCase()}</text>
+                        <path d="M50 45h8M50 60h8M50 75h8M50 90h8M142 45h8M142 60h8M142 75h8M142 90h8" stroke="${theme.primary}" stroke-width="2.5" stroke-linecap="round"/>
+                    `;
+                    break;
+                case 'Motherboards':
+                    iconSvg = `
+                        <rect x="52" y="22" width="96" height="96" rx="8" fill="#ffffff" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <rect x="82" y="40" width="32" height="32" rx="4" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="2"/>
+                        <rect x="124" y="36" width="12" height="44" rx="2" fill="${theme.secondary}" stroke="${theme.primary}" stroke-width="1.5"/>
+                        <rect x="66" y="84" width="68" height="7" rx="2" fill="${theme.accent}"/>
+                        <rect x="66" y="98" width="52" height="6" rx="2" fill="#cbd5e1"/>
+                    `;
+                    break;
+                case 'RAM':
+                    iconSvg = `
+                        <rect x="34" y="46" width="132" height="22" rx="4" fill="#ffffff" stroke="${theme.primary}" stroke-width="2"/>
+                        <rect x="34" y="42" width="132" height="5" rx="2" fill="${theme.accent}"/>
+                        <rect x="34" y="76" width="132" height="22" rx="4" fill="#ffffff" stroke="${theme.primary}" stroke-width="2"/>
+                        <rect x="34" y="72" width="132" height="5" rx="2" fill="${theme.accent}"/>
+                    `;
+                    break;
+                case 'SSDs':
+                    iconSvg = `
+                        <rect x="32" y="52" width="136" height="36" rx="5" fill="#ffffff" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <rect x="48" y="59" width="24" height="22" rx="3" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <rect x="80" y="59" width="32" height="22" rx="3" fill="#f1f5f9" stroke="${theme.primary}" stroke-width="1.5"/>
+                        <rect x="120" y="59" width="32" height="22" rx="3" fill="#f1f5f9" stroke="${theme.primary}" stroke-width="1.5"/>
+                    `;
+                    break;
+                case 'Power Supplies':
+                    iconSvg = `
+                        <rect x="44" y="34" width="112" height="72" rx="8" fill="#ffffff" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <circle cx="84" cy="70" r="24" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="2" stroke-dasharray="6 4"/>
+                        <circle cx="84" cy="70" r="7" fill="${theme.primary}"/>
+                        <rect x="120" y="48" width="24" height="14" rx="2" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <rect x="120" y="72" width="24" height="20" rx="2" fill="#f1f5f9" stroke="${theme.primary}" stroke-width="1.5"/>
+                    `;
+                    break;
+                case 'Air Coolers':
+                    iconSvg = `
+                        <rect x="64" y="28" width="72" height="84" rx="6" fill="#f8fafc" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <line x1="64" y1="42" x2="136" y2="42" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <line x1="64" y1="54" x2="136" y2="54" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <line x1="64" y1="66" x2="136" y2="66" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <line x1="64" y1="78" x2="136" y2="78" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <line x1="64" y1="90" x2="136" y2="90" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <rect x="78" y="112" width="44" height="8" rx="2" fill="${theme.primary}"/>
+                    `;
+                    break;
+                case 'Liquid Coolers':
+                    iconSvg = `
+                        <rect x="26" y="34" width="104" height="32" rx="5" fill="#ffffff" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <circle cx="46" cy="50" r="10" stroke="${theme.accent}" stroke-width="1.5" fill="${theme.secondary}"/>
+                        <circle cx="78" cy="50" r="10" stroke="${theme.accent}" stroke-width="1.5" fill="${theme.secondary}"/>
+                        <circle cx="110" cy="50" r="10" stroke="${theme.accent}" stroke-width="1.5" fill="${theme.secondary}"/>
+                        <circle cx="148" cy="86" r="22" fill="#ffffff" stroke="${theme.accent}" stroke-width="2.5"/>
+                        <circle cx="148" cy="86" r="11" fill="${theme.secondary}" stroke="${theme.primary}" stroke-width="1.5"/>
+                        <path d="M110 66 C110 86, 120 86, 126 86" stroke="${theme.primary}" stroke-width="3" fill="none"/>
+                    `;
+                    break;
+                default:
+                    iconSvg = `
+                        <rect x="60" y="20" width="80" height="100" rx="8" fill="#ffffff" stroke="${theme.primary}" stroke-width="2.5"/>
+                        <rect x="68" y="28" width="46" height="84" rx="4" fill="#f1f5f9" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <circle cx="126" cy="44" r="7" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <circle cx="126" cy="68" r="7" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="1.5"/>
+                        <circle cx="126" cy="92" r="7" fill="${theme.secondary}" stroke="${theme.accent}" stroke-width="1.5"/>
+                    `;
+            }
+
+            return `
+                <svg viewBox="0 0 200 140" class="w-full h-36 object-contain">
+                    ${iconSvg}
+                </svg>
+            `;
+        }
+
+        // Switch Between Storefront and Custom PC Builder
+        function switchView(view) {
+            state.currentView = view;
+            const storeView = document.getElementById('storeView');
+            const builderView = document.getElementById('builderView');
+
+            if (view === 'builder') {
+                storeView.classList.add('hidden');
+                builderView.classList.remove('hidden');
+                renderBuilder();
+            } else {
+                builderView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+            }
+            renderCategoryTabs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Top Category Navigation Tabs
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = (cat.type === 'builder' && state.currentView === 'builder') ||
+                                 (cat.type === 'store' && state.currentView === 'store' && state.selectedCategory === cat.id);
+                return `
+                    <button 
+                        onclick="${cat.type === 'builder' ? "switchView('builder')" : `selectCategory('${cat.id}')`}"
+                        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                            isActive 
+                            ? 'bg-blue-600 text-white shadow-sm font-bold' 
+                            : (cat.type === 'builder' 
+                                ? 'bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-bold' 
+                                : 'bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200')
+                        }"
+                    >
+                        <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+                        <span>${cat.label}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Render Dynamic Sub-Filters
+        function renderSubFilters() {
+            const container = document.getElementById('subFilterContainer');
+            const filters = SUB_FILTERS[state.selectedCategory];
+
+            if (!filters) {
+                container.innerHTML = `
+                    <span class="text-xs text-slate-500">Showing all hardware categories • Select a category above to filter by brand, socket, or wattage.</span>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <span class="text-xs text-slate-500 mr-1">Filter:</span>
+                ${filters.map(sub => {
+                    const isActive = state.selectedSubFilter === sub;
+                    return `
+                        <button 
+                            onclick="selectSubFilter('${sub}')"
+                            class="px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                                isActive
+                                ? 'bg-blue-600 text-white shadow-sm'
+                                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
+                            }"
+                        >
+                            ${sub}
+                        </button>
+                    `;
+                }).join('')}
+            `;
+        }
+
+        // Filter & Sort Products
+        function getFilteredProducts() {
+            let filtered = PRODUCTS.filter(product => {
+                if (state.selectedCategory !== 'All' && product.category !== state.selectedCategory) return false;
+                if (state.selectedSubFilter !== 'All' && product.subTag !== state.selectedSubFilter) return false;
+                if (state.searchQuery.trim() !== '') {
+                    const q = state.searchQuery.toLowerCase();
+                    const searchable = [product.name, product.category, product.brand, product.subTag, ...product.specs].join(' ').toLowerCase();
+                    if (!searchable.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (state.sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (state.sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (state.sortBy === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            return filtered;
+        }
+
+        // Render Product Cards Grid
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countBadge = document.getElementById('productCountBadge');
+            const titleEl = document.getElementById('activeCategoryTitle');
+
+            const products = getFilteredProducts();
+            const catObj = CATEGORIES.find(c => c.id === state.selectedCategory);
+            titleEl.textContent = state.selectedCategory === 'All' ? 'All PC Components' : catObj.label;
+            countBadge.textContent = `${products.length} ${products.length === 1 ? 'item' : 'items'}`;
+
+            if (products.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = products.map(product => {
+                const discountPercent = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+                const inCartItem = state.cart.find(item => item.id === product.id);
+
+                let brandBadgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+                if (product.brand === 'NVIDIA') brandBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                else if (product.brand === 'AMD') brandBadgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+                else if (product.brand === 'Intel') brandBadgeClass = 'bg-sky-50 text-sky-700 border-sky-200';
+
+                return `
+                    <article class="bg-white border border-slate-200 hover:border-blue-400 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-lg group">
+                        <div>
+                            <div onclick="openProductModal('${product.id}')" class="relative bg-slate-50/90 border-b border-slate-100 p-3 cursor-pointer overflow-hidden">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${brandBadgeClass}">
+                                        ${product.brand}
+                                    </span>
+                                    <span class="text-[10px] font-mono font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
+                                        ${discountPercent}% OFF
+                                    </span>
+                                </div>
+                                <div class="group-hover:scale-105 transition-transform duration-300">
+                                    ${getProductArtwork(product)}
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] text-slate-500 mt-1">
+                                    <span class="font-mono">${product.category}</span>
+                                    <span class="text-blue-600 font-semibold group-hover:underline flex items-center gap-0.5">
+                                        Specs <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 space-y-2.5">
+                                <h3 onclick="openProductModal('${product.id}')" class="font-bold text-sm text-slate-900 leading-snug line-clamp-2 hover:text-blue-600 cursor-pointer transition-colors min-h-[2.5rem]">
+                                    ${product.name}
+                                </h3>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${product.specs.slice(0, 3).map(spec => `
+                                        <span class="text-[11px] font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md border border-slate-200">
+                                            ${spec}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 pt-2 border-t border-slate-100 mt-auto">
+                            <div class="flex items-baseline justify-between mb-3">
+                                <div>
+                                    <div class="text-lg font-extrabold font-mono text-slate-900">${formatINR(product.price)}</div>
+                                    <div class="text-[11px] font-mono text-slate-400 line-through">${formatINR(product.mrp)}</div>
+                                </div>
+                                <span class="text-[11px] font-semibold ${product.stock === 'In Stock' ? 'text-emerald-600' : 'text-amber-600'}">
+                                    ● ${product.stock}
+                                </span>
+                            </div>
+
+                            <button 
+                                onclick="addToCart('${product.id}')"
+                                class="w-full py-2.5 px-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 ${
+                                    inCartItem
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                                }"
+                            >
+                                <i data-lucide="${inCartItem ? 'check' : 'shopping-cart'}" class="w-3.5 h-3.5"></i>
+                                <span>${inCartItem ? `In Cart (${inCartItem.qty}) • Add More` : 'Add to Cart'}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // CUSTOM PC BUILDER & QUOTE LOGIC
+        // =========================================================
+        function renderBuilder() {
+            const container = document.getElementById('builderSlotsList');
+            const selectedCpu = state.builder.cpu ? PRODUCTS.find(p => p.id === state.builder.cpu) : null;
+            const selectedMobo = state.builder.motherboard ? PRODUCTS.find(p => p.id === state.builder.motherboard) : null;
+
+            let selectedCount = 0;
+
+            container.innerHTML = BUILDER_SLOTS.map(slot => {
+                const options = PRODUCTS.filter(p => slot.categories.includes(p.category));
+                const currentId = state.builder[slot.key];
+                const currentProduct = currentId ? PRODUCTS.find(p => p.id === currentId) : null;
+                if (currentProduct) selectedCount++;
+
+                // Socket compatibility hint badge for Motherboard slot
+                let compatNote = '';
+                if (slot.key === 'motherboard' && selectedCpu && selectedMobo) {
+                    if (selectedCpu.socket !== selectedMobo.socket) {
+                        compatNote = `<span class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">Socket Mismatch: ${selectedCpu.socket} CPU vs ${selectedMobo.socket} Board</span>`;
+                    } else {
+                        compatNote = `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">✓ Compatible (${selectedCpu.socket})</span>`;
+                    }
+                }
+
+                return `
+                    <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors">
+                        <div class="flex items-center gap-3 sm:w-52 shrink-0">
+                            <div class="w-10 h-10 rounded-xl ${currentProduct ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'} flex items-center justify-center shrink-0">
+                                <i data-lucide="${slot.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-900">${slot.label}</div>
+                                <div class="text-[11px] text-slate-500">${currentProduct ? currentProduct.brand : 'Not selected'}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <select 
+                                onchange="selectBuilderPart('${slot.key}', this.value)"
+                                class="w-full bg-white border ${currentProduct ? 'border-blue-400 ring-1 ring-blue-100' : 'border-slate-300'} rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-900 outline-none focus:border-blue-600"
+                            >
+                                <option value="">-- Select ${slot.label} --</option>
+                                ${options.map(opt => `
+                                    <option value="${opt.id}" ${opt.id === currentId ? 'selected' : ''}>
+                                        ${opt.name} — ${formatINR(opt.price)}
+                                    </option>
+                                `).join('')}
+                            </select>
+                            ${compatNote ? `<div>${compatNote}</div>` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-3 sm:w-32 shrink-0">
+                            <div class="text-right">
+                                <div class="font-mono font-bold text-sm text-slate-900">
+                                    ${currentProduct ? formatINR(currentProduct.price) : '₹0'}
+                                </div>
+                                ${currentProduct && currentProduct.wattage > 0 ? `<div class="text-[10px] font-mono text-amber-600">~${currentProduct.wattage}W</div>` : ''}
+                            </div>
+                            ${currentProduct ? `
+                                <button onclick="selectBuilderPart('${slot.key}', '')" title="Remove" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('builderSelectedCount').textContent = `${selectedCount} / ${BUILDER_SLOTS.length} slots selected`;
+            document.getElementById('quoteDateBadge').textContent = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+            renderBuilderSummary();
+            lucide.createIcons();
+        }
+
+        function selectBuilderPart(slotKey, productId) {
+            state.builder[slotKey] = productId || null;
+            renderBuilder();
+        }
+
+        function getBuilderTotals() {
+            const parts = [];
+            let subtotal = 0;
+            let totalWattage = 0;
+            let selectedPsu = null;
+
+            BUILDER_SLOTS.forEach(slot => {
+                const id = state.builder[slot.key];
+                if (id) {
+                    const p = PRODUCTS.find(x => x.id === id);
+                    if (p) {
+                        parts.push({ slotLabel: slot.label, product: p });
+                        subtotal += p.price;
+                        totalWattage += (p.wattage || 0);
+                        if (slot.key === 'psu') selectedPsu = p;
+                    }
+                }
+            });
+
+            const includeAssembly = document.getElementById('assemblyToggle') ? document.getElementById('assemblyToggle').checked : false;
+            const assemblyFee = (includeAssembly && parts.length > 0) ? 1999 : 0;
+            const grandTotal = subtotal + assemblyFee;
+            const basePrice = grandTotal / 1.18;
+            const gstAmount = grandTotal - basePrice;
+            const recommendedPsu = totalWattage > 0 ? Math.ceil((totalWattage * 1.35) / 50) * 50 : 0;
+
+            return { parts, subtotal, assemblyFee, includeAssembly, grandTotal, basePrice, gstAmount, totalWattage, recommendedPsu, selectedPsu };
+        }
+
+        function renderBuilderSummary() {
+            const t = getBuilderTotals();
+            const alertsEl = document.getElementById('builderAlertsContainer');
+            const summaryList = document.getElementById('builderSummaryList');
+
+            document.getElementById('builderWattage').textContent = `~${t.totalWattage}W`;
+            document.getElementById('builderRecPsu').textContent = t.recommendedPsu > 0 ? `Rec. PSU: ${t.recommendedPsu}W+` : 'Rec. PSU: —';
+            document.getElementById('quoteBaseSubtotal').textContent = formatINR(t.basePrice);
+            document.getElementById('quoteGstAmount').textContent = formatINR(t.gstAmount);
+            document.getElementById('quoteGrandTotal').textContent = formatINR(t.grandTotal);
+
+            // Build Compatibility & PSU Alerts
+            const alerts = [];
+            const cpu = state.builder.cpu ? PRODUCTS.find(p => p.id === state.builder.cpu) : null;
+            const mobo = state.builder.motherboard ? PRODUCTS.find(p => p.id === state.builder.motherboard) : null;
+
+            if (cpu && mobo && cpu.socket !== mobo.socket) {
+                alerts.push({
+                    type: 'error',
+                    text: `Socket Incompatibility: You selected ${cpu.name} (${cpu.socket}) with ${mobo.name} (${mobo.socket}). Please choose a matching motherboard socket.`
+                });
+            }
+            if (t.selectedPsu && t.recommendedPsu > 0 && t.selectedPsu.psuCapacity < t.recommendedPsu) {
+                alerts.push({
+                    type: 'warn',
+                    text: `PSU Wattage Warning: Your build needs roughly ${t.recommendedPsu}W+, but your selected PSU is ${t.selectedPsu.psuCapacity}W. Consider upgrading for safe headroom.`
+                });
+            }
+
+            if (alerts.length > 0) {
+                alertsEl.classList.remove('hidden');
+                alertsEl.innerHTML = alerts.map(a => `
+                    <div class="p-3.5 rounded-xl border text-xs font-medium flex items-start gap-2.5 ${
+                        a.type === 'error'
+                        ? 'bg-rose-50 border-rose-200 text-rose-800'
+                        : 'bg-amber-50 border-amber-200 text-amber-800'
+                    }">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <span>${a.text}</span>
+                    </div>
+                `).join('');
+            } else {
+                alertsEl.classList.add('hidden');
+                alertsEl.innerHTML = '';
+            }
+
+            // Selected Parts List
+            if (t.parts.length === 0) {
+                summaryList.innerHTML = `<div class="text-center py-4 text-slate-400 italic">No components selected yet.</div>`;
+            } else {
+                summaryList.innerHTML = t.parts.map(item => `
+                    <div class="flex items-start justify-between gap-2 pb-1.5 border-b border-slate-100">
+                        <span class="text-slate-700 truncate" title="${item.product.name}">
+                            <strong class="text-slate-900">${item.slotLabel.split(' ')[0]}:</strong> ${item.product.name}
+                        </span>
+                        <span class="font-mono font-semibold text-slate-900 shrink-0">${formatINR(item.product.price)}</span>
+                    </div>
+                `).join('') + (t.assemblyFee > 0 ? `
+                    <div class="flex items-center justify-between text-blue-700 font-semibold pt-1">
+                        <span>Pro Assembly & Stress Testing</span>
+                        <span class="font-mono">${formatINR(t.assemblyFee)}</span>
+                    </div>
+                ` : '');
+            }
+            lucide.createIcons();
+        }
+
+        function loadSampleBuild(preset) {
+            if (preset === 'gaming') {
+                state.builder = {
+                    cpu: 'cpu-i5-14600k',
+                    motherboard: 'mb-b760-strix',
+                    gpu: 'gpu-rtx-5070ti',
+                    ram: 'ram-viper-32',
+                    ssd: 'ssd-wd-sn850x-1tb',
+                    psu: 'psu-deepcool-pn750d',
+                    cooler: 'cooler-deepcool-ak620',
+                    cabinet: 'case-lianli-216'
+                };
+                renderBuilder();
+                showToast('Loaded sample ₹1.5L Intel + RTX 5070 Ti Gaming PC build!');
+            }
+        }
+
+        function clearBuilder() {
+            state.builder = { cpu: null, motherboard: null, gpu: null, ram: null, ssd: null, psu: null, cooler: null, cabinet: null };
+            renderBuilder();
+            showToast('Builder cleared');
+        }
+
+        function openPrintableQuoteModal() {
+            const t = getBuilderTotals();
+            if (t.parts.length === 0) {
+                showToast('Please select at least 1 PC part to generate a quote');
+                return;
+            }
+
+            const custName = document.getElementById('custName').value.trim() || 'Valued Customer';
+            const custPhone = document.getElementById('custPhone').value.trim() || '—';
+            const custCity = document.getElementById('custCity').value.trim() || 'India';
+            const custEmail = document.getElementById('custEmail').value.trim() || '—';
+            const quoteId = 'RF-Q' + Math.floor(10000 + Math.random() * 90000);
+            const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+
+            document.getElementById('printableQuoteArea').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b-2 border-slate-900">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">RIGFORGE <span class="text-blue-600">INDIA</span></h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Custom Gaming PCs & Genuine Hardware Pvt. Ltd.</p>
+                        <p class="text-[11px] font-mono text-slate-500 mt-1">GSTIN: 07AABCR1234F1Z5 • New Delhi, India</p>
+                    </div>
+                    <div class="sm:text-right text-xs space-y-0.5">
+                        <div class="font-bold text-base text-blue-600 font-mono">${quoteId}</div>
+                        <div class="text-slate-600">Date: <strong>${dateStr}</strong></div>
+                        <div class="text-slate-500">Valid for: 7 Days</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                        <div class="uppercase tracking-wider text-[10px] font-bold text-slate-500 mb-1">Prepared For</div>
+                        <div class="font-bold text-slate-900 text-sm">${custName}</div>
+                        <div class="text-slate-600">${custCity}</div>
+                    </div>
+                    <div class="sm:text-right">
+                        <div class="uppercase tracking-wider text-[10px] font-bold text-slate-500 mb-1">Contact Details</div>
+                        <div class="text-slate-700 font-mono">Phone: ${custPhone}</div>
+                        <div class="text-slate-700">Email: ${custEmail}</div>
+                    </div>
+                </div>
+
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-left">
+                            <th class="p-2.5 rounded-tl-lg">Category</th>
+                            <th class="p-2.5">Component Description</th>
+                            <th class="p-2.5">Warranty</th>
+                            <th class="p-2.5 text-right rounded-tr-lg">Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 border border-slate-200">
+                        ${t.parts.map(item => `
+                            <tr>
+                                <td class="p-2.5 font-semibold text-slate-700 whitespace-nowrap">${item.slotLabel}</td>
+                                <td class="p-2.5 text-slate-900 font-medium">${item.product.name}</td>
+                                <td class="p-2.5 text-slate-500 whitespace-nowrap">${item.product.warranty}</td>
+                                <td class="p-2.5 text-right font-mono font-bold text-slate-900">${formatINR(item.product.price)}</td>
+                            </tr>
+                        `).join('')}
+                        ${t.assemblyFee > 0 ? `
+                            <tr class="bg-blue-50/50">
+                                <td class="p-2.5 font-semibold text-blue-700">Service</td>
+                                <td class="p-2.5 text-blue-900 font-medium">Professional Assembly, Cable Management & 24h Stress Test</td>
+                                <td class="p-2.5 text-blue-700">1 Yr Service</td>
+                                <td class="p-2.5 text-right font-mono font-bold text-blue-900">${formatINR(t.assemblyFee)}</td>
+                            </tr>
+                        ` : ''}
+                    </tbody>
+                </table>
+
+                <div class="flex justify-end">
+                    <div class="w-full sm:w-72 space-y-1.5 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Est. Power Draw:</span>
+                            <span class="font-mono font-semibold">~${t.totalWattage}W (Rec. ${t.recommendedPsu}W+)</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Base Taxable Value:</span>
+                            <span class="font-mono">${formatINR(t.basePrice)}</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>GST Included (18%):</span>
+                            <span class="font-mono">${formatINR(t.gstAmount)}</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-700 font-semibold">
+                            <span>Insured Shipping:</span>
+                            <span class="font-mono">FREE</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-300">
+                            <span>Grand Total:</span>
+                            <span class="font-mono text-blue-600">${formatINR(t.grandTotal)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 text-center pt-4 border-t border-slate-200">
+                    Thank you for choosing RIGFORGE INDIA! All components carry official brand warranty across India. Prices subject to stock availability.
+                </p>
+            `;
+
+            const modal = document.getElementById('printableQuoteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closePrintableQuoteModal() {
+            const modal = document.getElementById('printableQuoteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyQuoteForWhatsApp() {
+            const t = getBuilderTotals();
+            if (t.parts.length === 0) {
+                showToast('Select at least 1 PC part first!');
+                return;
+            }
+            const custName = document.getElementById('custName').value.trim();
+            const custCity = document.getElementById('custCity').value.trim();
+
+            let text = `*RIGFORGE INDIA - Custom PC Quote*\n`;
+            if (custName) text += `Customer: ${custName}${custCity ? ` (${custCity})` : ''}\n`;
+            text += `Date: ${new Date().toLocaleDateString('en-IN')}\n`;
+            text += `--------------------------------\n`;
+            t.parts.forEach(item => {
+                text += `• *${item.slotLabel}:* ${item.product.name} — ${formatINR(item.product.price)}\n`;
+            });
+            if (t.assemblyFee > 0) {
+                text += `• *Pro Assembly & Stress Test:* ${formatINR(t.assemblyFee)}\n`;
+            }
+            text += `--------------------------------\n`;
+            text += `Est. Power Draw: ~${t.totalWattage}W (Rec. PSU: ${t.recommendedPsu}W+)\n`;
+            text += `*Grand Total (Incl. 18% GST): ${formatINR(t.grandTotal)}*\n`;
+            text += `Free Insured Express Shipping Across India!`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Quote copied! Ready to paste on WhatsApp.');
+        }
+
+        function addEntireBuildToCart() {
+            const t = getBuilderTotals();
+            if (t.parts.length === 0) {
+                showToast('Select at least 1 PC part to add to cart');
+                return;
+            }
+            t.parts.forEach(item => {
+                const existing = state.cart.find(c => c.id === item.product.id);
+                if (existing) existing.qty += 1;
+                else state.cart.push({ id: item.product.id, qty: 1 });
+            });
+            saveCart();
+            updateCartUI();
+            renderProducts();
+            openCart();
+            showToast(`Added ${t.parts.length} build components to your cart!`);
+        }
+
+        // =========================================================
+        // MODALS, FILTERS, SEARCH & CART
+        // =========================================================
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('productModal');
+            document.getElementById('modalCategoryBadge').textContent = `${product.category} • ${product.brand}`;
+            const discountPercent = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex items-center justify-center">
+                        ${getProductArtwork(product)}
+                    </div>
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                            <i data-lucide="check-circle2" class="w-3.5 h-3.5"></i> ${product.stock} • Ready to Ship
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${product.name}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${product.description}</p>
+                        <div class="pt-2">
+                            <div class="flex items-baseline gap-2.5">
+                                <span class="text-2xl font-extrabold font-mono text-blue-600">${formatINR(product.price)}</span>
+                                <span class="text-sm font-mono text-slate-400 line-through">${formatINR(product.mrp)}</span>
+                                <span class="text-xs font-bold text-orange-600">Save ${discountPercent}%</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Inclusive of 18% GST • Free Insured Delivery</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Key Specifications</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${product.specs.map(spec => `
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> ${spec}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="flex items-start gap-2 text-slate-700">
+                        <i data-lucide="cpu" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                        <div><span class="font-bold text-slate-900">Compatibility Note:</span> ${product.compatibility}</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-200 text-slate-600">
+                        <span><i data-lucide="shield" class="w-3.5 h-3.5 inline text-emerald-600 mr-1"></i> ${product.warranty}</span>
+                        ${product.wattage > 0 ? `<span class="font-mono text-amber-700 font-semibold">Est. TDP: ~${product.wattage}W</span>` : ''}
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 pt-2">
+                    <button onclick="addToCart('${product.id}'); closeProductModal();" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i> Add to Cart
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectCategory(categoryId) {
+            state.currentView = 'store';
+            state.selectedCategory = categoryId;
+            state.selectedSubFilter = 'All';
+            document.getElementById('builderView').classList.add('hidden');
+            document.getElementById('storeView').classList.remove('hidden');
+            renderCategoryTabs();
+            renderSubFilters();
+            renderProducts();
+        }
+
+        function selectSubFilter(sub) {
+            state.selectedSubFilter = sub;
+            renderSubFilters();
+            renderProducts();
+        }
+
+        function quickFilter(categoryId, subFilter) {
+            state.currentView = 'store';
+            state.selectedCategory = categoryId;
+            state.selectedSubFilter = subFilter;
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('builderView').classList.add('hidden');
+            document.getElementById('storeView').classList.remove('hidden');
+            renderCategoryTabs();
+            renderSubFilters();
+            renderProducts();
+            document.getElementById('activeCategoryTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'All';
+            state.selectedSubFilter = 'All';
+            state.searchQuery = '';
+            state.sortBy = 'featured';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderCategoryTabs();
+            renderSubFilters();
+            renderProducts();
+        }
+
+        function handleSortChange(value) {
+            state.sortBy = value;
+            renderProducts();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            if (state.currentView === 'builder') switchView('store');
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', state.searchQuery.length === 0);
+            renderProducts();
+        });
+
+        function clearSearch() {
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderProducts();
+        }
+
+        function saveCart() {
+            try { localStorage.setItem('rigforge_cart', JSON.stringify(state.cart)); } catch (e) {}
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else state.cart.push({ id: productId, qty: 1 });
+            saveCart();
+            updateCartUI();
+            renderProducts();
+            showToast(`Added "${product.name.slice(0, 32)}..." to cart`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            saveCart();
+            updateCartUI();
+            renderProducts();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+            renderProducts();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            let totalItems = 0, grandTotal = 0, totalWattage = 0;
+
+            state.cart.forEach(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (product) {
+                    totalItems += item.qty;
+                    grandTotal += product.price * item.qty;
+                    totalWattage += (product.wattage || 0) * item.qty;
+                }
+            });
+
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('drawerCartCount').textContent = totalItems;
+            document.getElementById('headerCartTotal').textContent = formatINR(grandTotal);
+            document.getElementById('estimatedWattage').textContent = totalWattage > 0 ? `~${totalWattage}W (Rec. PSU: ${Math.ceil((totalWattage * 1.35) / 50) * 50}W+)` : '0W';
+
+            const baseAmount = grandTotal / 1.18;
+            document.getElementById('cartBasePrice').textContent = formatINR(baseAmount);
+            document.getElementById('cartGstAmount').textContent = formatINR(grandTotal - baseAmount);
+            document.getElementById('cartGrandTotal').textContent = formatINR(grandTotal);
+            document.getElementById('checkoutModalTotal').textContent = formatINR(grandTotal);
+            document.getElementById('checkoutBtn').disabled = totalItems === 0;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 px-4 space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-200 flex items-center justify-center mx-auto text-slate-400">
+                            <i data-lucide="shopping-cart" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Your PC Build Cart is Empty</h4>
+                        <p class="text-xs text-slate-500">Add individual parts or use the Custom PC Builder to add a full rig.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = state.cart.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (!product) return '';
+                return `
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 flex gap-3 items-center shadow-sm">
+                        <div class="w-16 h-14 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+                            ${getProductArtwork(product)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] font-mono text-blue-600 font-semibold">${product.category}</div>
+                            <h4 class="text-xs font-bold text-slate-900 truncate">${product.name}</h4>
+                            <div class="text-xs font-mono font-bold text-slate-800 mt-1">${formatINR(product.price * item.qty)}</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <button onclick="removeFromCart('${product.id}')" class="text-slate-400 hover:text-rose-600 p-0.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            <div class="flex items-center bg-slate-100 border border-slate-200 rounded-lg">
+                                <button onclick="updateCartQty('${product.id}', -1)" class="px-2 py-0.5 text-slate-700 hover:text-slate-900 font-bold text-xs">-</button>
+                                <span class="px-1.5 text-xs font-mono font-bold text-slate-900">${item.qty}</span>
+                                <button onclick="updateCartQty('${product.id}', 1)" class="px-2 py-0.5 text-slate-700 hover:text-slate-900 font-bold text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('translate-x-full');
+        }
+        function closeCart() {
+            document.getElementById('cartDrawerOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('translate-x-full');
+        }
+        function openCheckoutModal() {
+            closeCart();
+            document.getElementById('checkoutFormState').classList.remove('hidden');
+            document.getElementById('checkoutSuccessState').classList.add('hidden');
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function submitOrder(e) {
+            e.preventDefault();
+            document.getElementById('orderIdDisplay').textContent = `Order ID: #RF-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('checkoutFormState').classList.add('hidden');
+            document.getElementById('checkoutSuccessState').classList.remove('hidden');
+            state.cart = [];
+            saveCart();
+            updateCartUI();
+            renderProducts();
+            lucide.createIcons();
+        }
+        function finishOrderAndReset() {
+            closeCheckoutModal();
+            resetFilters();
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closePrintableQuoteModal();
+                closeCart();
+                closeCheckoutModal();
+            }
+        });
+
+        window.onload = function () {
+            renderCategoryTabs();
+            renderSubFilters();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
